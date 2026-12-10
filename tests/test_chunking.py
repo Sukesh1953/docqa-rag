@@ -18,3 +18,7 @@ def test_empty_string():
 
 def test_text_shorter_than_chunk():
     assert chunk_text("abc", 10, 3) == ["abc"]
+
+def test_no_redundant_tail_chunk():
+    assert chunk_text("abcdefghij", 10, 3) == ["abcdefghij"]
+    assert chunk_text("abcdefghijklmnopq", 10, 3) == ["abcdefghij", "hijklmnopq"]

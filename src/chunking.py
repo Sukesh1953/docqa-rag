@@ -16,8 +16,9 @@ def chunk_text(text: str, chunk_size: int, overlap: int) -> list[str]:
     step = chunk_size - overlap     # how far the window slides each time
 
     while start < len(text):
-        chunk = text[start:start + chunk_size]   # cut out one chunk
-        chunks.append(chunk)                      # add it to the list
-        start += step                             # slide the window forward
+        chunks.append(text[start:start + chunk_size])
+        if start + chunk_size >= len(text):
+            break
+        start += step                            # slide the window forward
 
     return chunks
